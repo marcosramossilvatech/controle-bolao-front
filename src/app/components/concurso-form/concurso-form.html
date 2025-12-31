@@ -1,0 +1,45 @@
+<div class="container fadeIn">
+    <h1>{{ isEditMode ? 'Editar' : 'Novo' }} Concurso</h1>
+
+    <div class="glass-panel form-container">
+        <div class="form-group">
+            <label>Número</label>
+            <input type="number" name="numero" [(ngModel)]="concurso.numero" class="input-control"
+                [disabled]="isEditMode">
+            <small class="hint" *ngIf="isEditMode">O número do concurso não pode ser alterado.</small>
+        </div>
+
+        <div class="form-group">
+            <label>Descrição</label>
+            <input type="text" name="descricao" [(ngModel)]="concurso.descricao" class="input-control"
+                placeholder="Ex: Mega da Virada">
+        </div>
+
+        <div class="form-group">
+            <label>Data Sorteio</label>
+            <input type="date" name="dataSorteio" [(ngModel)]="concurso.dataSorteio" class="input-control">
+        </div>
+
+        <div class="form-group">
+            <label>Prêmio Estimado (R$)</label>
+            <input type="number" name="premioEstimado" [(ngModel)]="concurso.premioEstimado" class="input-control"
+                placeholder="0.00">
+        </div>
+
+        <div class="form-group" *ngIf="isEditMode">
+            <label>Status</label>
+            <select name="status" [(ngModel)]="concurso.status" class="input-control">
+                <option value="ABERTO">ABERTO</option>
+                <option value="AGUARDANDO_SORTEIO">AGUARDANDO SORTEIO</option>
+                <option value="FINALIZADO">FINALIZADO</option>
+            </select>
+        </div>
+
+        <div class="actions">
+            <button (click)="cancel()" class="btn-text">Cancelar</button>
+            <button (click)="save()" class="btn-primary" [disabled]="!concurso.numero || !concurso.descricao">
+                Salvar
+            </button>
+        </div>
+    </div>
+</div>

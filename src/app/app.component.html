@@ -1,0 +1,65 @@
+<div class="layout-container">
+  <nav class="glass-panel navbar">
+    <div class="logo">
+      <span class="mega">MEGA</span><span class="sena">SENA</span>
+    </div>
+    <div class="links">
+      <a routerLink="/concursos" routerLinkActive="active">Concursos</a>
+      <a routerLink="/apostas" routerLinkActive="active">Apostas</a>
+      <a routerLink="/sorteio" routerLinkActive="active">Sorteio</a>
+    </div>
+  </nav>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+
+<style>
+  .layout-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .mega { color: var(--text-main); }
+  .sena { color: var(--primary); }
+
+  .links {
+    display: flex;
+    gap: 20px;
+  }
+
+  .links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+    padding: 8px 16px;
+    border-radius: 8px;
+  }
+
+  .links a:hover, .links a.active {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .content {
+    flex: 1;
+  }
+</style>

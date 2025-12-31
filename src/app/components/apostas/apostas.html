@@ -1,0 +1,68 @@
+<div class="container fadeIn">
+    <h1>Registrar Aposta</h1>
+
+    <div class="glass-panel form-container">
+        <div class="form-group">
+            <label>Concurso</label>
+            <select name="concurso" [(ngModel)]="concursoSelecionadoId" (ngModelChange)="onConcursoChange()"
+                class="input-control">
+                <option [ngValue]="null" disabled>Selecione um concurso</option>
+                <option *ngFor="let c of concursosAbertos$ | async" [ngValue]="c.id">
+                    {{ c.numero }} - {{ c.descricao }}
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Nome do Cliente</label>
+            <input type="text" name="nomeCliente" [(ngModel)]="nomeCliente" placeholder="Ex: João Silva"
+                class="input-control">
+        </div>
+
+        <div class="selection-area">
+            <label>Escolha os Números ({{ numerosSelecionados.length }})</label>
+            <div class="grid-numbers">
+                <div *ngFor="let n of numerosPossiveis" class="ball-select" [class.selected]="isSelecionado(n)"
+                    (click)="toggleNumero(n)">
+                    {{ n }}
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button *ngIf="editingApostaId" (click)="cancelarEdicao()" class="btn-text">Cancelar</button>
+            <button (click)="registrarAposta()" class="btn-primary"
+                [disabled]="!concursoSelecionadoId || !nomeCliente || numerosSelecionados.length < 6">
+                {{ editingApostaId ? 'Atualizar Aposta' : 'Confirmar Aposta' }}
+            </button>
+        </div>
+    </div>
+
+    <div *ngIf="apostasRecentes.length > 0" class="glass-panel" style="margin-top: 24px; padding: 24px;">
+        <h2>Jogos Registrados</h2>
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="text-align: left; border-bottom: 1px solid var(--glass-border);">
+                        <th style="padding: 12px;">Cliente</th>
+                        <th style="padding: 12px;">Números</th>
+                        <th style="padding: 12px;">Data</th>
+                        <th style="padding: 12px; text-align: right;">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let a of apostasRecentes" style="border-bottom: 1px solid var(--glass-border);">
+                        <td style="padding: 12px;">{{ a.nomeCliente }}</td>
+                        <td style="padding: 12px;">{{ a.numeros.join(', ') }}</td>
+                        <td style="padding: 12px; color: var(--text-muted);">{{ a.dataRegistro | date:'dd/MM/yy HH:mm'
+                            }}</td>
+                        <td style="padding: 12px; text-align: right;">
+                            <button (click)="iniciarEdicao(a)" class="btn-icon" title="Editar">✏️</button>
+                            <button (click)="excluirAposta(a.id)" class="btn-icon delete" title="Excluir">🗑️</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

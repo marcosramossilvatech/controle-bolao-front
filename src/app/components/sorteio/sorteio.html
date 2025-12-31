@@ -1,0 +1,111 @@
+<div class="container fadeIn">
+    <h1>Realizar Sorteio</h1>
+
+    <div class="glass-panel form-container" *ngIf="!resultadoGerado">
+        <div class="form-group">
+            <label>Selecionar Concurso</label>
+            <select [(ngModel)]="concursoSelecionadoId" (ngModelChange)="onConcursoChange()" class="input-control">
+                <option [ngValue]="null" disabled>Escolha o concurso</option>
+                <option *ngFor="let c of concursosPendentes$ | async" [ngValue]="c.id">
+                    {{ c.numero }} - {{ c.descricao }}
+                </option>
+            </select>
+        </div>
+
+        <div class="selection-area">
+            <label>Números Sorteados ({{ numerosSorteados.length }}/6)</label>
+            <div class="grid-numbers">
+                <div *ngFor="let n of numerosPossiveis" class="ball-select" [class.selected]="isSelecionado(n)"
+                    (click)="toggleNumero(n)">
+                    {{ n }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Resultados Parciais (Aparece assim que há apostas carregadas) -->
+        <div *ngIf="apostasVencedoras.length > 0" class="resultados-panel glass-panel fadeIn"
+            style="margin-top: 20px; border: 1px dashed var(--primary-glow);">
+            <h3>{{ resultadoGerado ? 'Resultados Finais' : 'Monitoramento em Tempo Real' }}</h3>
+            <div class="tabela-apostas">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Números Jogados</th>
+                            <th>Acertos</th>
+                            <th>Status Provável</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let a of apostasVencedoras" [class.winner-row]="(a.acertos || 0) >= 4">
+                            <td>{{ a.nomeCliente }}</td>
+                            <td>{{ a.numeros.join(', ') }}</td>
+                            <td>
+                                <span class="badge" [class.acertos-high]="(a.acertos || 0) >= 4">
+                                    {{ a.acertos }}
+                                </span>
+                            </td>
+                            <td>
+                                <span *ngIf="(a.acertos || 0) === 6">SENA! 🏆</span>
+                                <span *ngIf="(a.acertos || 0) === 5">QUINA 🥈</span>
+                                <span *ngIf="(a.acertos || 0) === 4">QUADRA 🥉</span>
+                                <span *ngIf="(a.acertos || 0) < 4">-</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button (click)="realizarSorteio()" class="btn-primary"
+                [disabled]="!concursoSelecionadoId || numerosSorteados.length !== 6 || resultadoGerado">
+                {{ resultadoGerado ? 'Sorteio Finalizado' : 'Confirmar e Salvar Sorteio' }}
+            </button>
+        </div>
+    </div>
+
+    <div *ngIf="resultadoGerado" class="resultados-panel glass-panel fadeIn">
+        <h2>Resultados do Concurso</h2>
+
+        <div class="numeros-vencedores">
+            <div *ngFor="let n of numerosSorteados" class="ball winners">{{ n }}</div>
+        </div>
+
+        <div class="tabela-apostas">
+            <h3>Apostas Conferidas</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Números Jogados</th>
+                        <th>Acertos</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let a of apostasVencedoras" [class.winner-row]="(a.acertos || 0) >= 4">
+                        <td>{{ a.nomeCliente }}</td>
+                        <td>{{ a.numeros.join(', ') }}</td>
+                        <td>
+                            <span class="badge" [class.acertos-high]="(a.acertos || 0) >= 4">
+                                {{ a.acertos }}
+                            </span>
+                        </td>
+                        <td>
+                            <span *ngIf="(a.acertos || 0) === 6">SENA! 🏆</span>
+                            <span *ngIf="(a.acertos || 0) === 5">QUINA 🥈</span>
+                            <span *ngIf="(a.acertos || 0) === 4">QUADRA 🥉</span>
+                            <span *ngIf="(a.acertos || 0) < 4">-</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <button class="btn-primary" style="margin-top: 20px"
+            (click)="resultadoGerado = false; numerosSorteados = []; concursoSelecionadoId = null">
+            Novo Sorteio
+        </button>
+    </div>
+</div>

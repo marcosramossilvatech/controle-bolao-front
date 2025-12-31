@@ -1,0 +1,37 @@
+<div class="container fadeIn">
+    <div class="header-section">
+        <h1>Concursos</h1>
+        <a routerLink="/concursos/novo" class="btn-primary">
+            <span class="icon">+</span> Novo Concurso
+        </a>
+    </div>
+
+    <div class="grid-concursos">
+        <div *ngFor="let c of concursos$ | async" class="card-concurso glass-panel">
+            <div class="card-header">
+                <span class="badge" [ngClass]="getStatusClass(c.status)">{{ c.status }}</span>
+                <div class="actions-header">
+                    <a [routerLink]="['/concursos/editar', c.id]" class="btn-icon" title="Editar">✏️</a>
+                    <button (click)="excluirConcurso(c.id)" class="btn-icon delete" title="Excluir">🗑️</button>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="header-row">
+                    <span class="date">{{ c.dataSorteio | date:'dd/MM/yyyy' }}</span>
+                </div>
+                <h2>Concurso {{ c.numero }}</h2>
+                <p class="descricao">{{ c.descricao }}</p>
+
+                <div class="premio">
+                    <span class="label">Prêmio Estimado</span>
+                    <span class="valor">{{ c.premioEstimado | currency:'BRL':'symbol':'1.2-2' }}</span>
+                </div>
+
+                <div *ngIf="c.numerosSorteados" class="numeros-sorteados">
+                    <div *ngFor="let n of c.numerosSorteados" class="ball">{{ n }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

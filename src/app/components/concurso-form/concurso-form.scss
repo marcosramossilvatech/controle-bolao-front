@@ -1,0 +1,24 @@
+@import '../apostas/apostas.scss';
+
+.btn-text {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-muted);
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-right: 16px;
+    transition: all 0.3s;
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text-main);
+    }
+}
+
+.hint {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
