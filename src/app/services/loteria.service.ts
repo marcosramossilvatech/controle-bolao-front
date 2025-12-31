@@ -9,7 +9,7 @@ import { Aposta } from '../models/aposta.model';
 })
 export class LoteriaService {
     private http = inject(HttpClient);
-    private apiUrl = 'http://localhost:5227/api';
+    private apiUrl = 'https://controle-bolao-back.onrender.com/api';
 
     private concursosSubject = new BehaviorSubject<Concurso[]>([]);
     public concursos$ = this.concursosSubject.asObservable();
