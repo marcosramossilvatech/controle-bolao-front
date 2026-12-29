@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, map, tap, switchMap } from 'rxjs';
 import { Concurso } from '../models/concurso.model';
 import { Aposta } from '../models/aposta.model';
+import { ImportacaoRequest, ImportacaoResultado } from '../models/importacao.model';
 
 @Injectable({
     providedIn: 'root'
@@ -84,6 +85,14 @@ export class LoteriaService {
     }
 
     // --- Apostas ---
+
+    importarApostas(dados: ImportacaoRequest): Observable<ImportacaoResultado> {
+        return this.http.post<ImportacaoResultado>(`${this.apiUrl}/concursos/importar`, dados).pipe(
+            tap(resultado => {
+                if (resultado.gravado) this.carregarConcursos();
+            })
+        );
+    }
 
     getApostas(concursoId: number): Observable<Aposta[]> {
         return this.http.get<any[]>(`${this.apiUrl}/concursos/${concursoId}/apostas`).pipe(
