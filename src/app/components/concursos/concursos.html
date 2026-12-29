@@ -1,9 +1,12 @@
 <div class="container fadeIn">
     <div class="header-section">
         <h1>Concursos</h1>
-        <a routerLink="/concursos/novo" class="btn-primary">
-            <span class="icon">+</span> Novo Concurso
-        </a>
+        <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px;">
+            <a routerLink="/concursos/importar" class="btn-primary">Importar CSV</a>
+            <a routerLink="/concursos/novo" class="btn-primary">
+                <span class="icon">+</span> Novo Concurso
+            </a>
+        </div>
     </div>
 
     <div class="grid-concursos">
@@ -18,7 +21,7 @@
 
             <div class="card-body">
                 <div class="header-row">
-                    <span class="date">{{ c.dataSorteio | date:'dd/MM/yyyy' }}</span>
+                    <span class="date">{{ c.dataSorteio | date:'dd/MM/yyyy':'UTC' }}</span>
                 </div>
                 <h2>Concurso {{ c.numero }}</h2>
                 <p class="descricao">{{ c.descricao }}</p>

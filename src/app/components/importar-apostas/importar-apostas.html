@@ -1,0 +1,94 @@
+<div class="container fadeIn">
+    <h1>Importar Apostas</h1>
+
+    <div class="glass-panel form-container">
+        <fieldset [disabled]="enviando() || resultado()?.gravado" style="border: 0; padding: 0; margin: 0;">
+            <div class="form-group">
+                <label for="numero">Número do concurso</label>
+                <input id="numero" type="number" name="numero" [(ngModel)]="numero" (ngModelChange)="limparPrevia()"
+                    class="input-control" placeholder="Ex: 3100">
+                <small class="hint">Se o concurso já existir, as apostas entram nele e os demais dados abaixo são
+                    ignorados.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="descricao">Descrição</label>
+                <input id="descricao" type="text" name="descricao" [(ngModel)]="descricao"
+                    (ngModelChange)="limparPrevia()" class="input-control" placeholder="Ex: Mega da Virada 2026">
+            </div>
+
+            <div class="form-group">
+                <label for="dataSorteio">Data Sorteio</label>
+                <input id="dataSorteio" type="date" name="dataSorteio" [(ngModel)]="dataSorteio"
+                    (ngModelChange)="limparPrevia()" class="input-control">
+            </div>
+
+            <div class="form-group">
+                <label for="premioEstimado">Prêmio Estimado (R$)</label>
+                <input id="premioEstimado" type="number" name="premioEstimado" [(ngModel)]="premioEstimado"
+                    (ngModelChange)="limparPrevia()" class="input-control" placeholder="0.00">
+            </div>
+
+            <div class="form-group">
+                <label for="arquivo">Arquivo CSV</label>
+                <input id="arquivo" type="file" accept=".csv,text/csv" (change)="selecionarArquivo($event)"
+                    class="input-control" style="box-sizing: border-box;">
+                <small class="hint">Colunas: Nome; Jogo; Números; Observação. A observação aparece só na prévia.</small>
+            </div>
+        </fieldset>
+
+        <p *ngIf="erro()" role="alert" style="color: #ff6b6b;">{{ erro() }}</p>
+
+        <div class="actions">
+            <a routerLink="/concursos" class="btn-text" style="text-decoration: none;">Voltar</a>
+            <button *ngIf="!resultado()" (click)="enviar(true)" class="btn-primary"
+                [disabled]="enviando() || !numero || !dataSorteio || !csv()">
+                Conferir arquivo
+            </button>
+            <button *ngIf="resultado() && !resultado()!.gravado" (click)="enviar(false)" class="btn-primary"
+                [disabled]="enviando() || !resultado()!.validas.length">
+                Importar {{ resultado()!.validas.length }} apostas
+            </button>
+        </div>
+    </div>
+
+    <div *ngIf="resultado() as r" class="glass-panel" style="margin-top: 24px; padding: 24px;">
+        <h2 role="status">{{ r.gravado ? 'Importação concluída' : 'Prévia (nada foi gravado ainda)' }}</h2>
+        <p>
+            Concurso {{ r.concurso }}
+            <span *ngIf="r.concursoNovo">({{ r.gravado ? 'criado agora' : 'será criado' }})</span>:
+            {{ r.validas.length }} apostas {{ r.gravado ? 'importadas' : 'válidas' }},
+            {{ r.rejeitadas.length }} rejeitadas.
+        </p>
+
+        <ng-container *ngIf="r.rejeitadas.length">
+            <h3 style="color: #ff6b6b;">Não serão importadas</h3>
+            <ul>
+                <li *ngFor="let l of r.rejeitadas">
+                    Linha {{ l.linha }} – {{ l.nome || '(sem nome)' }} – {{ l.numeros }}: {{ l.motivo }}
+                </li>
+            </ul>
+        </ng-container>
+
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="text-align: left; border-bottom: 1px solid var(--glass-border);">
+                        <th style="padding: 12px;">Linha</th>
+                        <th style="padding: 12px;">Cliente</th>
+                        <th style="padding: 12px;">Números</th>
+                        <th style="padding: 12px;">Observação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let a of r.validas" style="border-bottom: 1px solid var(--glass-border);">
+                        <td style="padding: 12px;">{{ a.linha }}</td>
+                        <td style="padding: 12px;">{{ a.nome }}</td>
+                        <td style="padding: 12px;">{{ a.numeros.join(', ') }}</td>
+                        <td style="padding: 12px; color: var(--text-muted);">{{ a.observacao }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
