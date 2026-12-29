@@ -6,6 +6,12 @@ import { LoteriaService } from '../../services/loteria.service';
 import { Aposta } from '../../models/aposta.model';
 import { map } from 'rxjs/operators';
 
+interface ApostasPorPessoa {
+  chave: string;
+  nome: string;
+  apostas: Aposta[];
+}
+
 @Component({
   selector: 'app-apostas',
   standalone: true,
@@ -27,9 +33,12 @@ export class ApostasComponent {
   numerosPossiveis: number[] = Array.from({ length: 60 }, (_, i) => i + 1);
 
   apostasRecentes: Aposta[] = [];
+  pessoas: ApostasPorPessoa[] = [];
+  pessoasAbertas = new Set<string>();
   editingApostaId: number | null = null;
 
   onConcursoChange() {
+    this.pessoasAbertas.clear();
     this.carregarApostas();
     this.resetForm();
   }
@@ -37,13 +46,33 @@ export class ApostasComponent {
   carregarApostas() {
     if (this.concursoSelecionadoId) {
       this.loteriaService.getApostas(this.concursoSelecionadoId).subscribe(apostas => {
-        this.apostasRecentes = apostas.sort((a, b) => new Date(b.dataRegistro).getTime() - new Date(a.dataRegistro).getTime());
-        console.log('Apostas carregadas:', this.apostasRecentes.length);
+        this.apostasRecentes = apostas;
+        this.pessoas = this.agruparPorPessoa(apostas);
         this.cdr.detectChanges();
       });
     } else {
       this.apostasRecentes = [];
+      this.pessoas = [];
     }
+  }
+
+  alternarPessoa(chave: string) {
+    if (!this.pessoasAbertas.delete(chave)) {
+      this.pessoasAbertas.add(chave);
+    }
+  }
+
+  // Ignora maiúsculas e espaços extras para não separar a mesma pessoa em dois grupos
+  private agruparPorPessoa(apostas: Aposta[]): ApostasPorPessoa[] {
+    const grupos = new Map<string, ApostasPorPessoa>();
+    for (const aposta of [...apostas].sort((a, b) => a.id - b.id)) {
+      const nome = aposta.nomeCliente.trim().replace(/\s+/g, ' ');
+      const chave = nome.toLocaleUpperCase('pt-BR');
+      const grupo = grupos.get(chave) ?? { chave, nome, apostas: [] };
+      grupo.apostas.push(aposta);
+      grupos.set(chave, grupo);
+    }
+    return [...grupos.values()].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
   }
 
   toggleNumero(n: number) {

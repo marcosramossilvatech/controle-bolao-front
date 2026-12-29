@@ -43,31 +43,34 @@
         </div>
     </div>
 
-    <div *ngIf="apostasRecentes.length > 0" class="glass-panel" style="margin-top: 24px; padding: 24px;">
+    <div *ngIf="pessoas.length > 0" class="glass-panel" style="margin-top: 24px; padding: 24px;">
         <h2>Jogos Registrados</h2>
-        <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse;">
-                <thead>
-                    <tr style="text-align: left; border-bottom: 1px solid var(--glass-border);">
-                        <th style="padding: 12px;">Cliente</th>
-                        <th style="padding: 12px;">Números</th>
-                        <th style="padding: 12px;">Data</th>
-                        <th style="padding: 12px; text-align: right;">Ações</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let a of apostasRecentes" style="border-bottom: 1px solid var(--glass-border);">
-                        <td style="padding: 12px;">{{ a.nomeCliente }}</td>
-                        <td style="padding: 12px;">{{ a.numeros.join(', ') }}</td>
-                        <td style="padding: 12px; color: var(--text-muted);">{{ a.dataRegistro | date:'dd/MM/yy HH:mm'
-                            }}</td>
-                        <td style="padding: 12px; text-align: right;">
+        <p class="resumo">{{ apostasRecentes.length }} {{ apostasRecentes.length === 1 ? 'jogo' : 'jogos' }} de
+            {{ pessoas.length }} {{ pessoas.length === 1 ? 'pessoa' : 'pessoas' }}</p>
+
+        <div *ngFor="let p of pessoas; let i = index" class="pessoa">
+            <button type="button" class="pessoa-cabecalho" (click)="alternarPessoa(p.chave)"
+                [attr.aria-expanded]="pessoasAbertas.has(p.chave)" [attr.aria-controls]="'jogos-' + i">
+                <span class="pessoa-nome">{{ p.nome }}</span>
+                <span class="pessoa-qtd">{{ p.apostas.length }} {{ p.apostas.length === 1 ? 'jogo' : 'jogos' }}</span>
+                <span class="pessoa-acao">{{ pessoasAbertas.has(p.chave) ? 'Ocultar ▲' : 'Ver jogos ▼' }}</span>
+            </button>
+
+            <div [id]="'jogos-' + i">
+                <ng-container *ngIf="pessoasAbertas.has(p.chave)">
+                    <div *ngFor="let a of p.apostas; let j = index" class="jogo">
+                        <span class="jogo-titulo">Jogo {{ j + 1 }}</span>
+                        <span class="jogo-numeros">
+                            <span *ngFor="let n of a.numeros" class="bolinha">{{ n | number:'2.0-0' }}</span>
+                        </span>
+                        <span class="jogo-data">{{ a.dataRegistro | date:'dd/MM/yy HH:mm' }}</span>
+                        <span>
                             <button (click)="iniciarEdicao(a)" class="btn-icon" title="Editar">✏️</button>
                             <button (click)="excluirAposta(a.id)" class="btn-icon delete" title="Excluir">🗑️</button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+                        </span>
+                    </div>
+                </ng-container>
+            </div>
         </div>
     </div>
 </div>

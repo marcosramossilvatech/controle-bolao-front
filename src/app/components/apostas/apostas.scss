@@ -124,3 +124,90 @@
         filter: brightness(0.8);
     }
 }
+
+.resumo,
+.pessoa-qtd,
+.jogo-titulo,
+.jogo-data {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.pessoa {
+    border-top: 1px solid var(--glass-border);
+}
+
+.pessoa-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 14px 8px;
+    background: none;
+    border: none;
+    color: var(--text-main);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.05);
+    }
+}
+
+.pessoa-nome {
+    flex: 1;
+    min-width: 0;
+    font-weight: 500;
+}
+
+.pessoa-qtd,
+.pessoa-acao {
+    white-space: nowrap;
+}
+
+.pessoa-acao {
+    color: var(--primary);
+}
+
+.jogo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 8px 8px 12px 24px;
+}
+
+.jogo-numeros {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.bolinha {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--primary);
+    border-radius: 50%;
+    font-size: 0.85rem;
+}
+
+/* No celular os números ocupam uma linha própria, abaixo do título e das ações */
+@media (max-width: 600px) {
+    .jogo {
+        padding-left: 8px;
+    }
+
+    .jogo-numeros {
+        flex-basis: 100%;
+        order: 1;
+    }
+
+    .jogo-data {
+        margin-left: auto;
+    }
+}
