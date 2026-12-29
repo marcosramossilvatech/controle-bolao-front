@@ -1,8 +1,9 @@
 export interface ImportacaoRequest {
-    numero: string;
-    descricao: string;
-    dataSorteio: string; // ISO Date
-    premioEstimado: number;
+    concursoId?: number; // concurso já cadastrado; sem ele, usa os dados do novo concurso
+    numero?: string;
+    descricao?: string;
+    dataSorteio?: string; // ISO Date
+    premioEstimado?: number;
     csv: string;
     simular: boolean; // true = só prévia, não grava
 }

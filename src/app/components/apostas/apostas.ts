@@ -1,6 +1,7 @@
 import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { LoteriaService } from '../../services/loteria.service';
 import { Aposta } from '../../models/aposta.model';
 import { map } from 'rxjs/operators';
@@ -8,7 +9,7 @@ import { map } from 'rxjs/operators';
 @Component({
   selector: 'app-apostas',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './apostas.html',
   styleUrls: ['./apostas.scss']
 })
