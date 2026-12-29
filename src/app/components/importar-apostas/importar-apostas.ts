@@ -2,7 +2,8 @@ import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { map } from 'rxjs/operators';
 import { LoteriaService } from '../../services/loteria.service';
 import { ImportacaoResultado } from '../../models/importacao.model';
 
@@ -15,6 +16,14 @@ import { ImportacaoResultado } from '../../models/importacao.model';
 })
 export class ImportarApostasComponent {
   private loteriaService = inject(LoteriaService);
+
+  concursosAbertos$ = this.loteriaService.concursos$.pipe(
+    map(concursos => concursos.filter(c => c.status === 'ABERTO'))
+  );
+
+  // Vem preenchido quando a tela é aberta a partir de um concurso escolhido em Apostas
+  concursoId: number | 'novo' | null =
+    Number(inject(ActivatedRoute).snapshot.queryParamMap.get('concurso')) || null;
 
   numero: number | null = null;
   descricao = '';
@@ -35,6 +44,11 @@ export class ImportarApostasComponent {
     }
   }
 
+  get podeConferir(): boolean {
+    if (this.enviando() || !this.csv() || !this.concursoId) return false;
+    return this.concursoId !== 'novo' || !!(this.numero && this.descricao && this.dataSorteio);
+  }
+
   // Qualquer mudança nos dados invalida a prévia já conferida
   limparPrevia() {
     this.resultado.set(null);
@@ -44,11 +58,17 @@ export class ImportarApostasComponent {
   enviar(simular: boolean) {
     this.erro.set('');
     this.enviando.set(true);
+    const concurso = this.concursoId === 'novo'
+      ? {
+          numero: String(this.numero),
+          descricao: this.descricao,
+          dataSorteio: `${this.dataSorteio}T00:00:00Z`,
+          premioEstimado: this.premioEstimado ?? 0
+        }
+      : { concursoId: this.concursoId! };
+
     this.loteriaService.importarApostas({
-      numero: String(this.numero),
-      descricao: this.descricao,
-      dataSorteio: `${this.dataSorteio}T00:00:00Z`,
-      premioEstimado: this.premioEstimado ?? 0,
+      ...concurso,
       csv: this.csv(),
       simular
     }).subscribe({

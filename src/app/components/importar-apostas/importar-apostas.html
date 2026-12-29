@@ -4,35 +4,47 @@
     <div class="glass-panel form-container">
         <fieldset [disabled]="enviando() || resultado()?.gravado" style="border: 0; padding: 0; margin: 0;">
             <div class="form-group">
-                <label for="numero">Número do concurso</label>
-                <input id="numero" type="number" name="numero" [(ngModel)]="numero" (ngModelChange)="limparPrevia()"
-                    class="input-control" placeholder="Ex: 3100">
-                <small class="hint">Se o concurso já existir, as apostas entram nele e os demais dados abaixo são
-                    ignorados.</small>
+                <label for="concurso">Concurso</label>
+                <select id="concurso" name="concurso" [(ngModel)]="concursoId" (ngModelChange)="limparPrevia()"
+                    class="input-control">
+                    <option [ngValue]="null" disabled>Selecione um concurso</option>
+                    <option *ngFor="let c of concursosAbertos$ | async" [ngValue]="c.id">
+                        {{ c.numero }} - {{ c.descricao }}
+                    </option>
+                    <option ngValue="novo">+ Criar novo concurso</option>
+                </select>
             </div>
 
-            <div class="form-group">
-                <label for="descricao">Descrição</label>
-                <input id="descricao" type="text" name="descricao" [(ngModel)]="descricao"
-                    (ngModelChange)="limparPrevia()" class="input-control" placeholder="Ex: Mega da Virada 2026">
-            </div>
+            <ng-container *ngIf="concursoId === 'novo'">
+                <div class="form-group">
+                    <label for="numero">Número do concurso</label>
+                    <input id="numero" type="number" name="numero" [(ngModel)]="numero" (ngModelChange)="limparPrevia()"
+                        class="input-control" placeholder="Ex: 3100">
+                </div>
 
-            <div class="form-group">
-                <label for="dataSorteio">Data Sorteio</label>
-                <input id="dataSorteio" type="date" name="dataSorteio" [(ngModel)]="dataSorteio"
-                    (ngModelChange)="limparPrevia()" class="input-control">
-            </div>
+                <div class="form-group">
+                    <label for="descricao">Descrição</label>
+                    <input id="descricao" type="text" name="descricao" [(ngModel)]="descricao"
+                        (ngModelChange)="limparPrevia()" class="input-control" placeholder="Ex: Mega da Virada 2026">
+                </div>
 
-            <div class="form-group">
-                <label for="premioEstimado">Prêmio Estimado (R$)</label>
-                <input id="premioEstimado" type="number" name="premioEstimado" [(ngModel)]="premioEstimado"
-                    (ngModelChange)="limparPrevia()" class="input-control" placeholder="0.00">
-            </div>
+                <div class="form-group">
+                    <label for="dataSorteio">Data Sorteio</label>
+                    <input id="dataSorteio" type="date" name="dataSorteio" [(ngModel)]="dataSorteio"
+                        (ngModelChange)="limparPrevia()" class="input-control">
+                </div>
+
+                <div class="form-group">
+                    <label for="premioEstimado">Prêmio Estimado (R$)</label>
+                    <input id="premioEstimado" type="number" name="premioEstimado" [(ngModel)]="premioEstimado"
+                        (ngModelChange)="limparPrevia()" class="input-control" placeholder="0.00">
+                </div>
+            </ng-container>
 
             <div class="form-group">
                 <label for="arquivo">Arquivo CSV</label>
                 <input id="arquivo" type="file" accept=".csv,text/csv" (change)="selecionarArquivo($event)"
-                    class="input-control" style="box-sizing: border-box;">
+                    class="input-control">
                 <small class="hint">Colunas: Nome; Jogo; Números; Observação. A observação aparece só na prévia.</small>
             </div>
         </fieldset>
@@ -40,9 +52,9 @@
         <p *ngIf="erro()" role="alert" style="color: #ff6b6b;">{{ erro() }}</p>
 
         <div class="actions">
-            <a routerLink="/concursos" class="btn-text" style="text-decoration: none;">Voltar</a>
+            <a routerLink="/apostas" class="btn-text" style="text-decoration: none;">Voltar para Apostas</a>
             <button *ngIf="!resultado()" (click)="enviar(true)" class="btn-primary"
-                [disabled]="enviando() || !numero || !dataSorteio || !csv()">
+                [disabled]="!podeConferir">
                 Conferir arquivo
             </button>
             <button *ngIf="resultado() && !resultado()!.gravado" (click)="enviar(false)" class="btn-primary"
