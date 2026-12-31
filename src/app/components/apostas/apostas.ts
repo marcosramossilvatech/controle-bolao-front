@@ -31,6 +31,8 @@ export class ApostasComponent {
 
   concursoSelecionadoId: number | null = null;
   nomeCliente: string = '';
+  readonly minimoNumeros = 6;
+  readonly maximoNumeros = 15;
   numerosSelecionados: number[] = [];
   numerosPossiveis: number[] = Array.from({ length: 60 }, (_, i) => i + 1);
 
@@ -81,14 +83,9 @@ export class ApostasComponent {
     if (this.numerosSelecionados.includes(n)) {
       this.numerosSelecionados = this.numerosSelecionados.filter(num => num !== n);
     } else {
-      if (this.numerosSelecionados.length < 15) {
+      if (this.numerosSelecionados.length < this.maximoNumeros) {
         this.numerosSelecionados.push(n);
         this.numerosSelecionados.sort((a, b) => a - b);
-
-        // Auto-submit quando selecionar 6 números
-        if (this.numerosSelecionados.length === 6 && this.concursoSelecionadoId && this.nomeCliente) {
-          setTimeout(() => this.registrarAposta(), 100);
-        }
       }
     }
   }
@@ -123,8 +120,8 @@ export class ApostasComponent {
   }
 
   registrarAposta() {
-    if (!this.concursoSelecionadoId || !this.nomeCliente || this.numerosSelecionados.length < 6) {
-      alert('Preencha o concurso, o nome e escolha pelo menos 6 números.');
+    if (!this.concursoSelecionadoId || !this.nomeCliente || this.numerosSelecionados.length < this.minimoNumeros) {
+      alert('Preencha o concurso, o nome e escolha pelo menos ' + this.minimoNumeros + ' números.');
       return;
     }
 

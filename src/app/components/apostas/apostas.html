@@ -25,7 +25,7 @@
         </div>
 
         <div class="selection-area">
-            <label>Escolha os Números ({{ numerosSelecionados.length }})</label>
+            <label>Escolha de {{ minimoNumeros }} a {{ maximoNumeros }} números ({{ numerosSelecionados.length }} marcados)</label>
             <div class="grid-numbers">
                 <div *ngFor="let n of numerosPossiveis" class="ball-select" [class.selected]="isSelecionado(n)"
                     (click)="toggleNumero(n)">
@@ -37,7 +37,7 @@
         <div class="actions">
             <button *ngIf="editingApostaId" (click)="cancelarEdicao()" class="btn-text">Cancelar</button>
             <button (click)="registrarAposta()" class="btn-primary"
-                [disabled]="!concursoSelecionadoId || !nomeCliente || numerosSelecionados.length < 6">
+                [disabled]="!concursoSelecionadoId || !nomeCliente || numerosSelecionados.length < minimoNumeros">
                 {{ editingApostaId ? 'Atualizar Aposta' : 'Confirmar Aposta' }}
             </button>
         </div>
