@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, map, tap, switchMap } from 'rxjs';
+import { API_URL } from '../api';
 import { Concurso } from '../models/concurso.model';
 import { Aposta } from '../models/aposta.model';
 import { ImportacaoRequest, ImportacaoResultado } from '../models/importacao.model';
@@ -10,7 +11,7 @@ import { ImportacaoRequest, ImportacaoResultado } from '../models/importacao.mod
 })
 export class LoteriaService {
     private http = inject(HttpClient);
-    private apiUrl = 'https://bolao-api-app.7hzpld.easypanel.host/api';
+    private apiUrl = API_URL;
 
     private concursosSubject = new BehaviorSubject<Concurso[]>([]);
     public concursos$ = this.concursosSubject.asObservable();

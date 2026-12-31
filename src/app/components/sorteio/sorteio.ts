@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LoteriaService } from '../../services/loteria.service';
+import { AuthService } from '../../auth/auth.service';
 import { Concurso } from '../../models/concurso.model';
 import { Aposta } from '../../models/aposta.model';
 import { map } from 'rxjs/operators';
@@ -15,6 +16,7 @@ import { map } from 'rxjs/operators';
 })
 export class SorteioComponent {
   private loteriaService = inject(LoteriaService);
+  protected isAdmin = inject(AuthService).isAdmin;
 
   concursosPendentes$ = this.loteriaService.concursos$.pipe(
     map(concursos => concursos.filter(c => c.status !== 'FINALIZADO'))

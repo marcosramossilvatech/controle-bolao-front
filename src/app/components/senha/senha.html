@@ -1,0 +1,35 @@
+<div class="container fadeIn">
+    <h1>Alterar Senha</h1>
+
+    <form class="glass-panel form-container" style="max-width: 400px;" (ngSubmit)="salvar()">
+        <div class="form-group">
+            <label for="senhaAtual">Senha atual</label>
+            <input id="senhaAtual" type="password" name="senhaAtual" [(ngModel)]="senhaAtual" class="input-control"
+                autocomplete="current-password">
+        </div>
+
+        <div class="form-group">
+            <label for="novaSenha">Nova senha</label>
+            <input id="novaSenha" type="password" name="novaSenha" [(ngModel)]="novaSenha" class="input-control"
+                autocomplete="new-password">
+            <small class="hint">Use pelo menos 8 caracteres.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="confirmacao">Repita a nova senha</label>
+            <input id="confirmacao" type="password" name="confirmacao" [(ngModel)]="confirmacao"
+                class="input-control" autocomplete="new-password">
+        </div>
+
+        @if (erro()) {
+        <p role="alert" style="color: #ff6b6b;">{{ erro() }}</p>
+        }
+        @if (sucesso()) {
+        <p role="status" style="color: var(--primary);">Senha alterada.</p>
+        }
+
+        <div class="actions">
+            <button type="submit" class="btn-primary" [disabled]="!senhaAtual || !novaSenha">Salvar</button>
+        </div>
+    </form>
+</div>

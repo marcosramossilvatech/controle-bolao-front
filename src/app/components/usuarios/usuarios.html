@@ -1,0 +1,45 @@
+<div class="container fadeIn">
+    <h1>Usuários</h1>
+
+    <form class="glass-panel form-container" (ngSubmit)="criar()">
+        <div class="form-group">
+            <label for="login">Usuário</label>
+            <input id="login" type="text" name="login" [(ngModel)]="login" class="input-control" autocomplete="off"
+                autocapitalize="none">
+        </div>
+
+        <div class="form-group">
+            <label for="senha">Senha inicial</label>
+            <input id="senha" type="password" name="senha" [(ngModel)]="senha" class="input-control"
+                autocomplete="new-password">
+            <small class="hint">Use pelo menos 8 caracteres. A pessoa pode trocá-la depois de entrar.</small>
+        </div>
+
+        <div class="form-group">
+            <label><input type="checkbox" name="admin" [(ngModel)]="admin"> Administrador</label>
+            <small class="hint">Administradores cadastram concursos, importam, editam e excluem apostas, salvam o
+                sorteio e gerenciam usuários. Os demais consultam e registram apostas.</small>
+        </div>
+
+        @if (erro()) {
+        <p role="alert" style="color: #ff6b6b;">{{ erro() }}</p>
+        }
+
+        <div class="actions">
+            <button type="submit" class="btn-primary" [disabled]="!login || !senha">Criar usuário</button>
+        </div>
+    </form>
+
+    <div class="glass-panel" style="margin: 24px auto 0; padding: 24px; max-width: 816px;">
+        @for (u of usuarios(); track u.id) {
+        <div style="display: flex; align-items: center; gap: 16px; padding: 10px 0;">
+            <span style="flex: 1; overflow-wrap: anywhere;">{{ u.login }}</span>
+            <span style="color: var(--text-muted);">{{ u.perfil === 'ADMIN' ? 'Administrador' : 'Comum' }}</span>
+            @if (u.login !== auth.sessao()?.login) {
+            <button type="button" (click)="excluir(u)" class="btn-icon delete"
+                [attr.aria-label]="'Excluir ' + u.login" title="Excluir">🗑️</button>
+            }
+        </div>
+        }
+    </div>
+</div>

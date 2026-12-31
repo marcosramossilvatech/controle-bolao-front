@@ -4,6 +4,7 @@
       <span class="mega">MEGA</span><span class="sena">SENA</span>
     </div>
 
+    @if (auth.sessao()) {
     <!-- Hamburger Menu Button (Mobile Only) -->
     <button class="hamburger" (click)="toggleMenu()" [class.active]="menuOpen">
       <span></span>
@@ -16,7 +17,13 @@
       <a routerLink="/concursos" routerLinkActive="active" (click)="closeMenu()">Concursos</a>
       <a routerLink="/apostas" routerLinkActive="active" (click)="closeMenu()">Apostas</a>
       <a routerLink="/sorteio" routerLinkActive="active" (click)="closeMenu()">Sorteio</a>
+      @if (auth.isAdmin()) {
+      <a routerLink="/usuarios" routerLinkActive="active" (click)="closeMenu()">Usuários</a>
+      }
+      <a routerLink="/senha" routerLinkActive="active" (click)="closeMenu()">Senha</a>
+      <a href="/login" (click)="$event.preventDefault(); auth.sair()">Sair</a>
     </div>
+    }
   </nav>
 
   <main class="content">
