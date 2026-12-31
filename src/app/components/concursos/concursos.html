@@ -1,7 +1,7 @@
 <div class="container fadeIn">
     <div class="header-section">
         <h1>Concursos</h1>
-        <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px;">
+        <div *ngIf="isAdmin()" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px;">
             <a routerLink="/concursos/importar" class="btn-primary">Importar CSV</a>
             <a routerLink="/concursos/novo" class="btn-primary">
                 <span class="icon">+</span> Novo Concurso
@@ -13,7 +13,7 @@
         <div *ngFor="let c of concursos$ | async" class="card-concurso glass-panel">
             <div class="card-header">
                 <span class="badge" [ngClass]="getStatusClass(c.status)">{{ c.status }}</span>
-                <div class="actions-header">
+                <div *ngIf="isAdmin()" class="actions-header">
                     <a [routerLink]="['/concursos/editar', c.id]" class="btn-icon" title="Editar">✏️</a>
                     <button (click)="excluirConcurso(c.id)" class="btn-icon delete" title="Excluir">🗑️</button>
                 </div>

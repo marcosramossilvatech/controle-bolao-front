@@ -11,7 +11,7 @@
                     {{ c.numero }} - {{ c.descricao }}
                 </option>
             </select>
-            <a *ngIf="concursoSelecionadoId" routerLink="/concursos/importar"
+            <a *ngIf="isAdmin() && concursoSelecionadoId" routerLink="/concursos/importar"
                 [queryParams]="{ concurso: concursoSelecionadoId }" class="btn-text"
                 style="display: inline-block; margin-top: 12px; text-decoration: none;">
                 Importar apostas de um arquivo CSV
@@ -64,7 +64,7 @@
                             <span *ngFor="let n of a.numeros" class="bolinha">{{ n | number:'2.0-0' }}</span>
                         </span>
                         <span class="jogo-data">{{ a.dataRegistro | date:'dd/MM/yy HH:mm' }}</span>
-                        <span>
+                        <span *ngIf="isAdmin()">
                             <button (click)="iniciarEdicao(a)" class="btn-icon" title="Editar">✏️</button>
                             <button (click)="excluirAposta(a.id)" class="btn-icon delete" title="Excluir">🗑️</button>
                         </span>

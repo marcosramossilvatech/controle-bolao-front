@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { LoteriaService } from '../../services/loteria.service';
+import { AuthService } from '../../auth/auth.service';
 import { Aposta } from '../../models/aposta.model';
 import { map } from 'rxjs/operators';
 
@@ -21,6 +22,7 @@ interface ApostasPorPessoa {
 })
 export class ApostasComponent {
   private loteriaService = inject(LoteriaService);
+  protected isAdmin = inject(AuthService).isAdmin;
   private cdr = inject(ChangeDetectorRef);
 
   concursosAbertos$ = this.loteriaService.concursos$.pipe(

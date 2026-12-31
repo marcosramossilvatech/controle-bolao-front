@@ -57,7 +57,7 @@
             </div>
         </div>
 
-        <div class="actions">
+        <div class="actions" *ngIf="isAdmin()">
             <button (click)="realizarSorteio()" class="btn-primary"
                 [disabled]="!concursoSelecionadoId || numerosSorteados.length !== 6 || resultadoGerado">
                 {{ resultadoGerado ? 'Sorteio Finalizado' : 'Confirmar e Salvar Sorteio' }}
